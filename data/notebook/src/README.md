@@ -78,4 +78,4 @@ python data/notebook/src/prediction.py
 
 ## 👩‍💻 Author
 
-**sravani chowdhary**
+**sravani chowdary**
