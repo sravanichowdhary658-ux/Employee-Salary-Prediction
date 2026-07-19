@@ -1,8 +1,3 @@
-# ==========================================
-# Employee Salary Prediction System
-# Interactive Prediction
-# ==========================================
-
 import pandas as pd
 from sklearn.preprocessing import LabelEncoder
 from sklearn.ensemble import RandomForestRegressor
@@ -11,8 +6,7 @@ from sklearn.ensemble import RandomForestRegressor
 # Load Dataset
 # ==========================================
 
-df = pd.read_csv(r"C:\Users\USER\OneDrive\Desktop\Employee-Salary-Prediction\employee_salary_dataset_cleaned.csv")
-
+df = pd.read_csv(r"C:\Users\dell\Downloads\Employee-Salary-Prediction-main\Employee-Salary-Prediction-main\employee_salary_dataset_cleaned.csv")
 # ==========================================
 # Encode Categorical Columns
 # ==========================================
@@ -52,7 +46,7 @@ print("======================================")
 employee_id = int(input("Employee ID : "))
 age = int(input("Age : "))
 
-gender = input("Gender (Male/Female): ").strip()
+gender = input("Gender (Male/Female): ").strip().title()
 
 education = input(
     "Education (Bachelor's/Master's/PhD): "
@@ -62,7 +56,7 @@ experience = int(input("Years of Experience : "))
 
 job = input(
     "Job Role (Developer/Data Analyst/Manager/Designer/Tester): "
-).strip()
+).strip().title()
 
 skills = int(input("Skills Score (1-10): "))
 
@@ -72,7 +66,15 @@ company = input(
     "Company Type (Startup/MNC/Medium Scale): "
 ).strip()
 
+if company.lower() == "mnc":
+    company = "MNC"
+elif company.lower() == "startup":
+    company = "Startup"
+elif company.lower() == "medium scale":
+    company = "Medium Scale"
+
 hours = int(input("Work Hours Per Week : "))
+
 
 # ==========================================
 # Encode User Inputs
@@ -106,21 +108,34 @@ except ValueError:
 # Prediction
 # ==========================================
 
-prediction = model.predict([[
-    employee_id,
-    age,
-    gender,
-    education,
-    experience,
-    job,
-    skills,
-    certifications,
-    company,
-    hours
-]])
+user_data = pd.DataFrame([{
+    "EmployeeID": employee_id,
+    "Age": age,
+    "Gender": gender,
+    "EducationLevel": education,
+    "YearsOfExperience": experience,
+    "JobRole": job,
+    "SkillsScore": skills,
+    "Certifications": certifications,
+    "CompanyType": company,
+    "WorkHoursPerWeek": hours
+}])
+
+prediction = model.predict(user_data)
 
 print("\n======================================")
 print("Predicted Employee Salary")
 print("======================================")
 print(f"₹ {prediction[0]:,.2f}")
 print("======================================")
+
+
+
+
+
+
+
+
+
+
+
